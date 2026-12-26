@@ -1,0 +1,28 @@
+OrtsSpur Mobile – Android cloud-build candidate updated (2026-12-26).
+
+Source changes in this revision:
+- Expo SDK 54 dependency ranges aligned to the SDK 54 bundled module versions.
+- expo-speech-recognition pinned to 3.1.3, the SDK-54 release line.
+- Removed the previous hand-written, incomplete Bun lockfile; project now declares npm as package manager and requires a fresh npm dependency resolution in the cloud build environment.
+- Added TaskManager availability and device location-service checks before background tracking.
+- Avoids repeatedly prompting for permissions already granted; clearer Android background permission guidance.
+- Uses High GPS accuracy rather than navigation-grade accuracy to reduce unnecessary battery use.
+- Uses the greater of provider speed and GPS-derived speed to reduce false stationary readings.
+- Trims stationary confirmation tail from automatically completed trips.
+- Speech UI now shows listening state and supports stopping recognition.
+- Validates geocoding coordinates before saving place pins.
+- Updated cloud-build and device QA instructions.
+
+Static validation performed:
+- TypeScript parser reports no syntax errors in App.tsx and src/*.ts(x).
+- package.json, app.json, and eas.json parse as valid JSON.
+- ZIP archive integrity test passed.
+
+Not verified in this environment:
+- npm dependency installation (npm registry connection timed out).
+- TypeScript typecheck against actual Expo / React Native package declarations.
+- Expo Doctor, native prebuild, Gradle build, signed APK, installation, or device testing.
+- Real Android background behavior across manufacturer battery-management policies.
+- Nominatim, Leaflet, and OpenStreetMap availability on the target device.
+
+This is a prepared cloud-build candidate, not a compiled or tested APK. The next required build environment steps are npm install, npx expo install --fix, npm run check, and `npx eas-cli build --platform android --profile preview`.
